@@ -81,6 +81,12 @@ CONFIG_SCHEDSTATS=y
 CONFIG_AUDIT=y
 CONFIG_NETFILTER=y
 CONFIG_BPF_SYSCALL=y
+# tracepoints (sched:*, signal:*, block:*,...) and uprobes, but without the function tracer's overhead;
+# UPROBE_EVENTS is what pulls in the tracing core
+CONFIG_FTRACE=y
+CONFIG_UPROBE_EVENTS=y
+# attribute samples to cgroups, i.e., systemd units
+CONFIG_CGROUP_PERF=y
 
 # network functionality for the OSC
 CONFIG_BRIDGE=y
