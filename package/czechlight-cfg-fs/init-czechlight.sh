@@ -50,4 +50,8 @@ if [ -f /cfg/random-seed/random-seed ]; then
   cat /cfg/random-seed/random-seed | /sbin/czechlight-random-seed
 fi
 
+if [ -f /cfg/perf-boot ] && [ -x /usr/libexec/czechlight-perf-boot/start.sh ]; then
+  /usr/libexec/czechlight-perf-boot/start.sh
+fi
+
 exec /sbin/init

@@ -1,0 +1,19 @@
+[Unit]
+Description=Finish the boot-time perf recording
+ConditionPathExists=/.ov/perf-boot/perf.pid
+# Start as early as possible, and not depend on anything which might be failing
+DefaultDependencies=no
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=simple
+ExecStartPre=/bin/ln -sfn /.ov/perf-boot /run/perf-boot
+ExecStart=/usr/libexec/czechlight-perf-boot/finish.sh --wait
+# This allows finishing the recording early via `systemctl stop`
+ExecStop=/usr/libexec/czechlight-perf-boot/finish.sh
+# time to flush perf's buffers and what not
+TimeoutStopSec=1min
+
+[Install]
+WantedBy=sysinit.target

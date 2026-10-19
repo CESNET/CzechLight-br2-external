@@ -1,0 +1,8 @@
+config BR2_PACKAGE_CZECHLIGHT_PERF_BOOT
+	bool "Profile the whole boot with perf"
+	depends on BR2_INIT_SYSTEMD
+	depends on BR2_PACKAGE_CZECHLIGHT_CFG_FS # init-czechlight.sh
+	depends on BR2_PACKAGE_LINUX_TOOLS_PERF
+	help
+	  Run a system-wide `perf record` from before systemd starts,
+	  when /cfg/perf-boot exists. See doc/perf-boot.md.
