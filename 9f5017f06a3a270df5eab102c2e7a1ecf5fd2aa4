@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e1e773_3ec13c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000070
+      },
+      "writtenOn": "2026-11-10T16:14:38Z",
+      "side": 1,
+      "message": "now it seems to work... running on .134\n\n```\n$ curl http://10.0.0.134/restconf/data/ietf-restconf-monitoring:restconf-state/streams | jq \u0027.. | .location? // empty\u0027\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n100    508   0    508   0      0  17508      0                              0\n\"http://10.0.0.134/streams/NETCONF/XML\"\n\"http://10.0.0.134/streams/NETCONF/JSON\"\n```",
+      "revId": "9f5017f06a3a270df5eab102c2e7a1ecf5fd2aa4",
+      "serverId": "e32f8df8-3db0-4f76-a6c6-fe9d6e69dd68"
+    }
+  ]
+}
