@@ -16,6 +16,24 @@
       "message": "wrong commit, and it will also require an update of gammarus\u0027 `nghttpx.service`.",
       "revId": "895f15cde4db232b6fb587323b47aa7d6ffdb325",
       "serverId": "e32f8df8-3db0-4f76-a6c6-fe9d6e69dd68"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4295488e_64fe37ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000070
+      },
+      "writtenOn": "2026-11-10T14:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "052fdefe_fb2a72e6",
+      "revId": "895f15cde4db232b6fb587323b47aa7d6ffdb325",
+      "serverId": "e32f8df8-3db0-4f76-a6c6-fe9d6e69dd68"
     }
   ]
 }
