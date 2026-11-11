@@ -6,7 +6,7 @@ After=network.target
 
 [Service]
 Type=notify
-ExecStart=/usr/bin/nghttpx --accesslog-syslog -f '*,80;no-tls' -b '::1,81;;proto=h2' -b '::1,10080;/restconf/:/yang/:/streams/:/.well-known/:/telemetry/;proto=h2' --add-forwarded=for,proto,host
+ExecStart=/usr/bin/nghttpx --conf=/etc/nghttpx/nghttpx.conf
 ExecReload=/bin/kill --signal HUP $MAINPID
 KillSignal=SIGQUIT
 PrivateTmp=no
