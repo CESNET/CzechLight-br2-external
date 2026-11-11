@@ -87,6 +87,7 @@ define CZECHLIGHT_CFG_FS_INSTALL_TARGET_CMDS
 		velia-network.service \
 		velia-hardware-g2.service \
 		rousette.service \
+		nghttpx.service \
 	; do \
 		$(INSTALL) -d -m 0755 $(TARGET_DIR)/usr/lib/systemd/system/$${UNIT}.d/ ; \
 		echo -e "[Unit]\nBindsTo=run-sysrepo.mount\nAfter=run-sysrepo.mount cfg-yang.service\nBefore=rauc-mark-good.service\nRequires=cfg-yang.service" \
