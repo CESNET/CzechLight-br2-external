@@ -1,7 +1,10 @@
 config BR2_PACKAGE_CZECHLIGHT_REVERSE_PROXY
 	bool "czechlight-reverse-proxy"
 	depends on BR2_INIT_SYSTEMD
+	depends on BR2_PACKAGE_CZECHLIGHT_CFG_FS
 	select BR2_PACKAGE_NGHTTP2_APPS
+	select BR2_PACKAGE_LIBOPENSSL_BIN
+	select BR2_PACKAGE_JQ
 	help
 	  The nghttpx reverse proxy which exposes the web dashboard
-	  (gammarus) and the RESTCONF server (rousette) over HTTP.
+	  (gammarus) and the RESTCONF server (rousette) over HTTPS.

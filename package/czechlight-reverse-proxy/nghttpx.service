@@ -1,12 +1,16 @@
 [Unit]
 ConditionKernelCommandLine=czechlight
-Description=nghttpx reverse proxy for handling incoming HTTP requests
+Description=nghttpx reverse proxy for the web dashboard and RESTCONF
 Documentation=man:nghttpx
 After=network.target
 
 [Service]
 Type=notify
+RuntimeDirectory=nghttpx
+RuntimeDirectoryMode=0700
+ExecStartPre=+/usr/libexec/czechlight-reverse-proxy/nghttpx-tls-cert.sh /run/nghttpx
 ExecStart=/usr/bin/nghttpx --conf=/etc/nghttpx/nghttpx.conf
+ExecReload=+/usr/libexec/czechlight-reverse-proxy/nghttpx-tls-cert.sh /run/nghttpx
 ExecReload=/bin/kill --signal HUP $MAINPID
 KillSignal=SIGQUIT
 PrivateTmp=no
