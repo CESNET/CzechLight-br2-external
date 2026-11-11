@@ -48,6 +48,22 @@ printf '%s' "${KEY_B64}" | openssl base64 -d -A | openssl pkey -inform DER -out 
     || die "the key \"${REF}\" is not a valid private key"
 unset KEY KEY_B64
 
+openssl pkey -in "${WORK}/key.pem" -pubout -outform DER -out "${WORK}/pub.der"
+HASH=$(openssl dgst -sha256 -r "${WORK}/pub.der")
+SERIAL="0x${HASH:0:30}"
+
+SIGOPTS=()
+case "$(openssl asn1parse -inform DER -in "${WORK}/pub.der")" in
+    *":rsaEncryption"*)
+        ;;
+    *":id-ecPublicKey"*)
+        SIGOPTS=(-sigopt nonce-type:1)
+        ;;
+    *)
+        die "the key \"${REF}\" is neither an RSA nor an EC key, web browsers do not accept others"
+        ;;
+esac
+
 # -config /dev/null: The system-wide openssl.cnf turns every self-signed certificate into a CA and Firefox
 #                    refuses a CA certificate on a web server (MOZILLA_PKIX_ERROR_CA_CERT_USED_AS_END_ENTITY).
 openssl req -x509 -new \
@@ -55,8 +71,14 @@ openssl req -x509 -new \
     -key "${WORK}/key.pem" \
     -out "${WORK}/cert.pem" \
     -subj "/O=CESNET/CN=CzechLight" \
-    -days 365 \
-    -addext "extendedKeyUsage=serverAuth"
+    -set_serial "${SERIAL}" \
+    -not_before 20190101000000Z \
+    -not_after 99991231235959Z \
+    -sha256 \
+    "${SIGOPTS[@]}" \
+    -addext "extendedKeyUsage=serverAuth" \
+    -addext "subjectKeyIdentifier=hash" \
+    -addext "authorityKeyIdentifier=none"
 
 mv -f "${WORK}/key.pem" "${OUT}/key.pem"
 mv -f "${WORK}/cert.pem" "${OUT}/cert.pem"
