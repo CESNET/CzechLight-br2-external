@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import base64
 import glob
 import json
 import re
@@ -38,7 +39,7 @@ class SysrepoFixture:
 
         query_file = self.test_directory / 'query'
         self.query = query_file.read_text() if query_file.is_file() \
-            else 'del(."ietf-keystore:keystore"."asymmetric-keys"."asymmetric-key"[0]."cleartext-private-key")'
+            else 'del(."ietf-keystore:keystore"."asymmetric-keys"."asymmetric-key"[]."cleartext-private-key")'
 
         # all tests must run with clean sysrepo state
         self._shm_prefix = 'br2-migr-' + test_name
@@ -72,6 +73,18 @@ class SysrepoFixture:
             os.remove(f)
 
 
+def check_https_key(startup):
+    """There is always a key for HTTPS, and it is a P-256 key in the SEC1 format"""
+    keys = startup['ietf-keystore:keystore']['asymmetric-keys']['asymmetric-key']
+    key = next(key for key in keys if key['name'] == 'https')
+    assert key['private-key-format'] == 'ietf-crypto-types:ec-private-key-format'
+    der = base64.b64decode(key['cleartext-private-key'])
+    # SEQUENCE { INTEGER 1, ... }, PKCS#8 would have version 0
+    assert der[2:5] == bytes.fromhex('020101')
+    # OBJECT IDENTIFIER prime256v1
+    assert bytes.fromhex('06082a8648ce3d030107') in der
+
+
 @pytest.fixture(scope='session')
 def max_version():
     return (CFG_FS_SCRIPTS_PATH / 'CURRENT_CONFIG_VERSION').read_text()
@@ -97,6 +110,7 @@ def test(sysrepo_fixture, max_version):
     assert (sysrepo_fixture.running_directory / 'version').read_text() == max_version
 
     dump = subprocess.run(['sysrepocfg', '-f', 'json', '-d', 'startup', '-X'], check=True, capture_output=True, env=sysrepo_fixture.get_env())
+    check_https_key(json.loads(dump.stdout.decode('utf-8')))
     jq = subprocess.run(['jq', sysrepo_fixture.query], input=dump.stdout, check=True, capture_output=True)
     actual = json.loads(jq.stdout.decode('utf-8'))
     with open(sysrepo_fixture.test_directory / 'expected.json', 'r') as fp_expected:

@@ -1,0 +1,14 @@
+{
+  "ietf-keystore:keystore": {
+    "asymmetric-keys": {
+        "asymmetric-key": [
+          {
+            "name": "https",
+            "public-key-format": "ietf-crypto-types:subject-public-key-info-format",
+            "private-key-format": "ietf-crypto-types:ec-private-key-format",
+            "cleartext-private-key": CLEARTEXT_PRIVATE_KEY
+          }
+        ]
+    }
+  }
+}

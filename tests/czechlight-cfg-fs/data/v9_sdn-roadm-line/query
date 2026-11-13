@@ -1,1 +1,1 @@
-.
+del(."ietf-keystore:keystore"."asymmetric-keys"."asymmetric-key"[] | select(.name == "https") | ."cleartext-private-key")

@@ -63,7 +63,7 @@ if (( ${OLD_VERSION} < 9 )); then
 
     # NETCONF server configuration
     NETOPEER2_CONFIG=$(mktemp -t sr-nc-XXXXXX)
-    ${SCRIPT_ROOT}/cfg-filter-key.sh < ${CFG_STATIC_DATA}/netopeer2.json.in > ${NETOPEER2_CONFIG}
+    ${SCRIPT_ROOT}/cfg-filter-key.sh rsa < ${CFG_STATIC_DATA}/netopeer2.json.in > ${NETOPEER2_CONFIG}
     V9_MERGE+=($NETOPEER2_CONFIG)
 
     # network configuration as well as optical-specific default config
@@ -333,6 +333,19 @@ else
 end
     ' < ${DATA_FILE} > ${DATA_FILE_NEW}
     mv ${DATA_FILE_NEW} ${DATA_FILE}
+fi
+
+if (( ${OLD_VERSION} < 18 )); then
+    # FIXME: This key is for HTTPS. Reference it from ietf-restconf-server once that is implemented.
+    if ! jq -e 'any(."ietf-keystore:keystore"."asymmetric-keys"."asymmetric-key"[]?; .name == "https")' ${DATA_FILE} > /dev/null; then
+        V18_MERGE=$(mktemp -t sr-https-key-XXXXXX)
+        ${SCRIPT_ROOT}/cfg-filter-key.sh ec < ${CFG_STATIC_DATA}/https-key.json.in > ${V18_MERGE}
+
+        DATA_FILE_NEW=$(mktemp -t sr-new-XXXXXX)
+        jq -f ${SCRIPT_ROOT}/meld.jq ${DATA_FILE} ${V18_MERGE} > ${DATA_FILE_NEW}
+        mv ${DATA_FILE_NEW} ${DATA_FILE}
+        rm ${V18_MERGE}
+    fi
 fi
 
 cp ${DATA_FILE} ${CFG_STARTUP_FILE}

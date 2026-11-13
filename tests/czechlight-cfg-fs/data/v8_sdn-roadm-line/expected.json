@@ -791,6 +791,11 @@
           "name": "genkey",
           "public-key-format": "ietf-crypto-types:ssh-public-key-format",
           "private-key-format": "ietf-crypto-types:rsa-private-key-format"
+        },
+        {
+          "name": "https",
+          "public-key-format": "ietf-crypto-types:subject-public-key-info-format",
+          "private-key-format": "ietf-crypto-types:ec-private-key-format"
         }
       ]
     }
