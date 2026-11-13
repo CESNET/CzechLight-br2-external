@@ -59,6 +59,7 @@ sysrepocfg --export --datastore running --format json --xpath "/ietf-keystore:ke
     || die "the keystore has no EC key \"https\" in cleartext"
 
 HOST=$(default_hostname)
+SERIAL=0x$(openssl pkey -in "${WORK}/key.pem" -pubout -outform DER | openssl dgst -sha256 -r | cut -c1-30)
 
 # -config /dev/null: The system-wide openssl.cnf turns every self-signed certificate into a CA and Firefox
 #                    refuses a CA certificate on a web server (MOZILLA_PKIX_ERROR_CA_CERT_USED_AS_END_ENTITY).
@@ -67,9 +68,15 @@ openssl req -x509 -new \
     -key "${WORK}/key.pem" \
     -out "${WORK}/cert.pem" \
     -subj "/O=CESNET/CN=${HOST}" \
-    -days 365 \
+    -set_serial "${SERIAL}" \
+    -not_before 20190101000000Z \
+    -not_after 99991231235959Z \
+    -sha256 \
+    -sigopt nonce-type:1 \
     -addext "extendedKeyUsage=serverAuth" \
-    -addext "subjectAltName=DNS:${HOST}"
+    -addext "subjectAltName=DNS:${HOST}" \
+    -addext "subjectKeyIdentifier=hash" \
+    -addext "authorityKeyIdentifier=none"
 
 mv -f "${WORK}/key.pem" "${OUT}/key.pem"
 mv -f "${WORK}/cert.pem" "${OUT}/cert.pem"
