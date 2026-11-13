@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1097f220_f133b462",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-11-13T08:56:27Z",
+      "side": 1,
+      "message": "The private key (for the NETCONF SSH server) is also generated  during the first boot, so it looks to me that it should be easy to extend the `package/czechlight-cfg-fs/`\u0027s `cfg-migrate.sh`, `cfg-filter-key.sh` etc to generate a new private key for the TLS RESTCONF as well. That should address your concern about a possible vulnerability in reusing the same key for multiple purposes which you raised during today\u0027s call (and you could then also generate keys via P-256 which looks like a current recommendation).\n\nMy understanding is that you want to implement the standard YANG model later on, and that you want to avoid one of the required config migrations, which sounds like a reasonable tradeoff to me. Just please add a FIXME to the code (and to the migration script, probably).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "9fe454eae6d684a38733a295179fc798733579d8",
+      "serverId": "e32f8df8-3db0-4f76-a6c6-fe9d6e69dd68"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ad0d96_f57c4c2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-11-13T08:56:27Z",
+      "side": 1,
+      "message": "This needs at least that FIXME.",
+      "revId": "9fe454eae6d684a38733a295179fc798733579d8",
+      "serverId": "e32f8df8-3db0-4f76-a6c6-fe9d6e69dd68"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09def49c_04b9a99e",
+        "filename": "package/czechlight-reverse-proxy/nghttpx.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-11-13T08:56:27Z",
+      "side": 1,
+      "message": "I wanted to use systemd service credentials for this, but it turns out that it\u0027s probably just some extra work. They don\u0027t support setting credentials from stdout. We could do that with Unix sockets and socket activation, but that sounds like a rather huge overkill even to me :).",
+      "revId": "9fe454eae6d684a38733a295179fc798733579d8",
+      "serverId": "e32f8df8-3db0-4f76-a6c6-fe9d6e69dd68"
+    }
+  ]
+}
