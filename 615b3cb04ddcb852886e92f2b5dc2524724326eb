@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c61264_455d89b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-11-13T08:57:38Z",
+      "side": 1,
+      "message": "...or use EC crypto and a dedicated TLS key and be done with it. This does not look like something worth the hassle.",
+      "revId": "615b3cb04ddcb852886e92f2b5dc2524724326eb",
+      "serverId": "e32f8df8-3db0-4f76-a6c6-fe9d6e69dd68"
+    }
+  ]
+}
