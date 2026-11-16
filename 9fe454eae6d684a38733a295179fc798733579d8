@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6125665f_aae644ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000070
+      },
+      "writtenOn": "2026-11-16T12:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1097f220_f133b462",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "9fe454eae6d684a38733a295179fc798733579d8",
+      "serverId": "e32f8df8-3db0-4f76-a6c6-fe9d6e69dd68"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e5ad0d96_f57c4c2e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
