@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f00d3f0_5a6018ac",
+        "filename": "package/czechlight-reverse-proxy/nghttpx-tls-cert.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-11-20T10:02:27Z",
+      "side": 1,
+      "message": "I was thinking whether we should add a `must` to `package/czechlight-cfg-fs/yang/czechlight-netconf-server*.yang` which enforces this, but in the end I guess it\u0027s enough to do this later, when the certificates is provisioned via YANG.",
+      "revId": "fd90099914539710400549c58bb967c658bbea64",
+      "serverId": "e32f8df8-3db0-4f76-a6c6-fe9d6e69dd68"
+    }
+  ]
+}
